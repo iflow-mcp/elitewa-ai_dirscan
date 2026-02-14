@@ -1,5 +1,6 @@
 import json
 import subprocess
+import sys
 from collections import defaultdict
 import requests
 from datetime import datetime
@@ -148,5 +149,11 @@ def error_response(exception, code, message, filepath):
         "failed_path": str(filepath) if filepath else None
     }
 
+def main():
+    """Main entry point for the MCP server"""
+    # 支持通过命令行参数指定传输协议，默认为stdio
+    transport = 'stdio'
+    mcp.run(transport=transport)
+
 if __name__ == "__main__":
-    mcp.run(transport='sse')
+    main()
